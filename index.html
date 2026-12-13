@@ -1074,14 +1074,16 @@
       const [freq, beats] = birthdayMelody[noteIndex];
       const durationSec = beats * 0.48;
 
+      // --- REPLACE FROM HERE ---
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      osc.type = 'sine';
+      osc.type = 'triangle'; // Richer tone for mobile speakers
       osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
 
       gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.12, audioCtx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.55, audioCtx.currentTime + 0.04); // Louder peak (was 0.12)
       gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + durationSec);
+      // --- TO HERE ---
 
       osc.connect(gain);
       gain.connect(audioCtx.destination);
